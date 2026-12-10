@@ -169,10 +169,12 @@ section{position:relative}
 .card{position:relative;border:1.5px solid var(--cobalt);border-radius:64px 64px 0 0;margin:-0.75px;background:var(--cream);display:flex;flex-direction:column;overflow:hidden;cursor:pointer;outline-offset:-6px}
 .card .shot{position:relative;aspect-ratio:5/3.6;display:grid;place-items:center;padding:10% 12% 6%}
 .card .illus{position:absolute;inset:16% 10% 8%;margin:auto;width:84%;opacity:0;transform:scale(.8) rotate(-10deg);transition:opacity .45s ease,transform .6s var(--ease)}
-.card .prod{position:relative;z-index:2;width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(47,0,15,.22));transition:transform .55s var(--ease),filter .5s ease}
-.card:hover .prod,.card:focus-visible .prod{transform:translateY(-10px) rotate(-4deg) scale(1.04)}
-.card:hover .illus,.card:focus-visible .illus{opacity:1;transform:scale(1) rotate(4deg)}
-.card:hover .illus + .prod{transform:translate(18%,-6%) rotate(8deg) scale(.82)}
+.card .prod{position:relative;z-index:2;width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(47,0,15,.22));transition:transform .55s var(--ease),filter .5s ease,opacity .4s ease}
+/* the photo lifts on hover only where hovering is real; tapping or clicking swaps it for the illustration */
+@media (hover:hover) and (pointer:fine){.card:not(.is-flipped):hover .prod{transform:translateY(-10px) rotate(-4deg) scale(1.04)}}
+.card:focus-visible:not(.is-flipped) .prod{transform:translateY(-10px) rotate(-4deg) scale(1.04)}
+.card.is-flipped .prod{opacity:0;transform:scale(.92) rotate(-6deg)}
+.card.is-flipped .illus{opacity:1;transform:scale(1) rotate(2deg)}
 .price{position:absolute;z-index:3;top:13%;right:11%;font-family:var(--head);font-weight:600;font-size:clamp(17px,1.6vw,21px);padding:5px 18px;border-radius:50%/50%;transform:rotate(-4deg);line-height:1.2}
 .price.l{background:var(--lime);color:var(--plum)}
 .price.r{background:var(--red);color:var(--cream)}
@@ -194,6 +196,7 @@ a.oval:hover{background:var(--cobalt);color:var(--cream)}
 .box-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
 .box-head h2{font-size:clamp(46px,9.6vw,132px);color:var(--plum)}
 .box-head h2 span{display:block;font-size:1.3em}
+.box-head .soon{background:var(--red);color:var(--cream);border-radius:999px;padding:9px 22px;font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-1.5deg)}
 .boxes{position:relative;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:auto;row-gap:clamp(70px,9vw,100px);margin-top:clamp(80px,11vh,120px)}
 .box{--acc:var(--lime);position:relative;background:var(--cream);border:1.5px solid var(--plum);border-radius:22px;box-shadow:9px 9px 0 var(--acc);padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;gap:12px;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .box::before{content:"";position:absolute;bottom:100%;left:clamp(40px,10%,90px);width:clamp(150px,36%,230px);height:58px;background:var(--cream);border:1.5px solid var(--plum);border-bottom:0;border-radius:26px 26px 0 0;box-shadow:9px -1px 0 var(--acc);margin-bottom:-1px}
@@ -517,6 +520,7 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
     <div class="box-head">
       <h2 class="ts" id="boxTitle" data-reveal>build your own <span>puff box</span></h2>
       <div class="paren" data-reveal>( Mix. Match. <i></i> Make it yours. )</div>
+      <span class="soon" data-reveal>Coming soon</span>
     </div>
 
     <div class="boxes">
@@ -531,25 +535,22 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
 
       <div class="box b1" data-reveal>
         <h3 class="ts">4-puff box</h3>
-        <span class="sub">Regular price</span>
         <span class="tag">The classic box</span>
       </div>
       <div class="box b2" data-reveal>
         <span class="badge">Popular</span>
         <h3 class="ts">6-puff box</h3>
-        <span class="sub">5% off your box</span>
         <span class="tag">Popular choice</span>
       </div>
       <div class="box b3" data-reveal>
         <h3 class="ts">12-puff family box</h3>
-        <span class="sub">7.5% off your box</span>
         <span class="tag">Best value</span>
       </div>
       <div class="box-aside" data-reveal>
         <a class="order-tile" href="https://store.flakelab.ca">
-          <span>Ready? Build it on</span>
+          <span>Boxes coming soon</span>
           <span class="ts">store.flakelab.ca</span>
-          <span>Order online →</span>
+          <span>Order single puffs →</span>
         </a>
       </div>
 
@@ -559,7 +560,6 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
 
     <div class="notes" data-reveal>
       <span class="note">Mix and match your favourite puffs to create a box that's entirely yours.</span>
-      <span class="note">**Discount based on the combined individual prices of the selected products.</span>
     </div>
   </div>
 </section>
@@ -776,8 +776,15 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
   const burst = (el, n) => { const r = el.getBoundingClientRect(); for (let i = 0; i < n; i++) crumb(r.left + r.width * (.15 + Math.random() * .7), r.top + r.height * (.45 + Math.random() * .4)); };
   document.querySelectorAll("[data-crumbs]").forEach(card => {
     const p = card.querySelector(".prod");
+    const illus = card.querySelector(".illus");
     const go = () => burst(p, 12);
-    card.addEventListener("pointerenter", go); card.addEventListener("click", go);
+    if (fine) card.addEventListener("pointerenter", go);
+    /* the illustration is decorative (alt=""), so the swap is purely visual — no ARIA state needed */
+    const flip = () => { go(); if (illus) card.classList.toggle("is-flipped"); };
+    card.addEventListener("click", flip);
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); flip(); }
+    });
   });
   const stage = document.getElementById("stage");
   stage.addEventListener("click", () => { burst(document.getElementById("puff1"), 18); burst(document.getElementById("puff2"), 14); });

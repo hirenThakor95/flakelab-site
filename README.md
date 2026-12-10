@@ -34,6 +34,8 @@ Hero (flyer composition) → ticker → The Flake Lineup (menu p1) → Build You
 | Instagram + QR | `@flakelab.ca` — QR recoloured to the new palette, same encoded URL |
 | Ordering status pill | One line at the top of the `<script>`: `const STATUS = "Ordering open now";` |
 | Prices | Hard-coded from MENU FLAKE LAB.pdf — update in the six `.price` spans if the menu changes |
+| Puff box | Marked **Coming soon**. Remove the `.soon` pill in `.box-head` and reword the `.order-tile` when the builder goes live |
+| Lineup cards | Tap, click, Enter or Space swaps the product photo for the illustration. Cards with no illustration (noodle, choco) simply don't swap |
 
 ## Deploy
 
