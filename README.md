@@ -1,156 +1,69 @@
-# Flake Lab — one-page site · deploy handoff
+# Flake Lab — one-page site · v4 (designer rebrand)
 
-**This is a finished, self-contained static site. Ship it as-is.**
-`index.html` is the deliverable. It already contains the markup, styles, fonts, images, logo assets, the brand QR code and all animation logic inlined into one file.
+Static site rebuilt on the **Flake Lab Brand Guidelines v1 (02.12.2026, prepared by Ishika Madhogaria)** and the designer's offboarding files (logos, stickers, illustrations, flyer, menu, fonts).
 
----
-
-## RULE ZERO — do not change the design
-
-Claude Code: your job here is **hosting only**, not design or refactoring. Do not:
-
-- edit, reformat, prettify, minify or re-indent `index.html`
-- convert it to React / Next.js / Astro / Tailwind / a component structure
-- rename, resize, recolor, re-crop or re-export any asset
-- change copy, fonts, spacing, colors, radii, shadows, rotations or animation timings
-- add analytics, cookie banners, chat widgets, frameworks, build tooling or a package.json
-- "fix" the inline styles, the `<x-dc>` wrapper, or the embedded runtime — they are intentional
-- run a formatter or linter over the file
-
-Allowed changes (only these, only if asked):
-
-- add/replace files that sit **next to** `index.html`: `favicon.ico`, `og-image.png`, `robots.txt`, `sitemap.xml`
-- edit `vercel.json` headers/redirects
-- swap the URLs listed under *Content owners* below
-
-If something looks broken, report it — do not redesign it.
+`index.html` + `assets/` is the whole site. No build step, no dependencies.
 
 ---
 
-## What's in this folder
+## What changed from v3
 
-| File | What it is |
-| --- | --- |
-| `index.html` | The whole site. Self-contained, ~1.8 MB, no build step. |
-| `api/contact.js` | Vercel function behind the Contact us form. Node built-ins only, no packages. |
-| `api/_email/` | Branded email templates and the embedded wordmark image. The underscore keeps Vercel from treating it as an endpoint. |
-| `vercel.json` | Static config: clean URLs, cache headers for images/fonts. |
-| `robots.txt` | Allows all crawlers, points at the sitemap. |
-| `sitemap.xml` | Single URL (`https://flakelab.ca/`). Update the domain if it changes. |
-| `.gitignore` | Ignores `.vercel`, `.DS_Store`, logs. |
-
-No dependencies. No `npm install`. No framework preset. Vercel picks up `api/contact.js` as a serverless function automatically.
-
----
-
-## Deploy: GitHub → Vercel
-
-### 1. Create the repo
-
-```bash
-cd design_handoff_flakelab_site
-git init
-git add .
-git commit -m "Flake Lab one-page site"
-git branch -M main
-```
-
-Create an empty GitHub repo named `flakelab-site` (no README, no .gitignore, no license), then:
-
-```bash
-git remote add origin https://github.com/<your-username>/flakelab-site.git
-git push -u origin main
-```
-
-If you have the GitHub CLI: `gh repo create flakelab-site --public --source=. --push`
-
-### 2. Import into Vercel
-
-1. vercel.com → **Add New… → Project → Import Git Repository** → pick `flakelab-site`.
-2. Configure with these **exact** settings:
-   - Framework Preset: **Other**
-   - Root Directory: `./` (repo root)
-   - Build Command: **leave empty**
-   - Output Directory: **leave empty** (serves the repo root)
-   - Install Command: **leave empty**
-   - Node version: irrelevant, nothing runs server-side
-3. **Deploy.** First build takes a few seconds — it is just an upload.
-
-CLI alternative:
-
-```bash
-npm i -g vercel
-vercel        # preview deploy, accept defaults, no build command
-vercel --prod # production
-```
-
-Every push to `main` redeploys production automatically. Pull requests get preview URLs.
-
-### 3. Custom domain
-
-In Vercel → Project → **Settings → Domains**, add `flakelab.ca` and `www.flakelab.ca` (let Vercel redirect `www` → apex, or the reverse — your call).
-
-At your DNS registrar:
-
-| Type | Name | Value |
+| | v3 (old) | v4 (now) |
 | --- | --- | --- |
-| A | `@` | `76.76.21.21` |
-| CNAME | `www` | `cname.vercel-dns.com` |
+| Palette | #2A3BD0 / #D6DC4E / #A9552A / #D8342B / #14140F / #F2EDE1 | Slap Cobalt #344092 · Chutney Lime #DBE15E · Chilli Red #CD3529 · Golden Crust #D68B42 · Tamarind Plum #2F000F · Dairy Cream #FAF9F0 |
+| Type | Bungee + Space Grotesk (Google Fonts) | Typesauce (titles, lowercase only) · Fraunces SemiBold / SemiBold Italic (headings) · Space Grotesk Medium/SemiBold (body, sub-heads) · Fraunces Regular (captions). Self-hosted woff2 in `assets/fonts/`. |
+| Logos | Old wordmark exports | Designer's primary, horizontal and subtag logos, used **unchanged** (only resized + converted to WebP) |
+| Illustrations | Hand-coded SVG doodles | Designer's four product illustrations (paneer, chicken, aloo, egg), unchanged |
+| Stickers | Old sticker set | Designer's four stickers + subtag sticker logo, unchanged, rotation kept within ±8° |
+| Products | Doodles only | Product cut-outs from the designer's menu and flyer, plus the guideline's lab-style photography |
+| Copy | "Baked Sundays", 3 puffs, "prices on the store" | Flyer + menu copy: "Flake the ordinary", "Freshly baked everyday", 6 puffs with menu prices, Build-your-own puff box, Oshawa & Durham Region, 416 706 1616 |
 
-**Important:** `store.flakelab.ca` is a separate live store on another host. Do **not** touch, move, or proxy that subdomain, and do not add a wildcard DNS record that could swallow it. Verify the exact values Vercel shows you in the Domains panel before saving — they take precedence over the table above.
+Colour roles follow the guideline: cobalt for hero / key moments, lime for supporting blocks, red + golden for CTAs and accents, plum for type and grounding, cream as background. Logo-on-colour combinations follow the "Acceptable colour combinations" page.
 
-HTTPS is issued automatically once DNS resolves (usually minutes).
+## Sections
 
----
+Hero (flyer composition) → ticker → The Flake Lineup (menu p1) → Build Your Own Puff Box (menu p2) → Welcome to the Lab (photography art direction) → Sticker board (drag to rearrange) → 1974 heritage → Events / Wholesale / Instagram → footer.
 
-## Content owners (the only URLs in the site)
+## Content owners
 
-| What | Where it points |
+| What | Where |
 | --- | --- |
-| Order / store CTAs (4 links) | `https://store.flakelab.ca`, opened in the same tab. The store blocks embedding (`X-Frame-Options: DENY`), so it can't open inside the site. |
-| Instagram (nav-less; panel + footer) | `https://www.instagram.com/flakelab.ca?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==` |
-| Email / wholesale | `mailto:info@flakelab.ca` (Contact card and footer) |
-| Contact us form | Posts to `/api/contact`, which emails `info@flakelab.ca` and sends the visitor a confirmation from `no-reply@flakelab.ca` |
-| QR code graphic | Brand-styled SVG, inlined; encodes the Instagram URL above |
+| Order CTAs | `https://store.flakelab.ca` |
+| Phone | `tel:+14167061616` (416 706 1616, from the flyer) |
+| Email | `mailto:hello@flakelab.ca` — confirm the inbox exists |
+| Instagram + QR | `@flakelab.ca` — QR recoloured to the new palette, same encoded URL |
+| Ordering status pill | One line at the top of the `<script>`: `const STATUS = "Ordering open now";` |
+| Prices | Hard-coded from MENU FLAKE LAB.pdf — update in the six `.price` spans if the menu changes |
 
-Ordering status label ("Ordering open now" / "Menu drops Thursday" / "Sold out this week") is baked into the deployed build as **Ordering open now**. Changing it is a design-side edit — ask the designer, don't hand-edit the bundle.
+## Deploy
+
+Same as before: GitHub → Vercel, Framework "Other", no build/output/install command. `vercel.json` already caches `png|jpg|svg|webp|woff2`. Do not touch `store.flakelab.ca` DNS.
+
+## Open items
+
+- **Bake schedule:** v3 said "baked Sundays, gone by Sunday"; the designer's flyer says "Freshly baked everyday". v4 follows the flyer. Confirm which is true.
+- **Lab photography:** the six lab photos are lifted from the guideline PDF (≈500–900 px). They look fine at their display size, but ask the designer/photographer for full-res originals.
+- **Typesauce licence:** CC BY-SA 4.0 (MaxiGamer, based on a Vinesauce logo by Evan Hogan). Web use is fine; keep attribution in this README.
+- **Fonts:** Fraunces and Space Grotesk are SIL OFL.
+- **Year:** everything now reads Estd. 1974 (the designer's subtag seal says "Estd. 1974, Anand"), which resolves the old 1975 seal conflict.
 
 ---
 
-## Contact form (`api/contact.js`)
+## Contact backend (`api/`) — carried over from v3, unchanged
 
-Hosting-side addition, requested by the client on 2026-09-14. It replaced the Wholesale and Drop Alerts cards, and the design file does not have it yet.
+`api/contact.js` and `api/_email/` stay in the repo and stay deployed. They are Node built-ins only, no packages, and Vercel picks the function up automatically.
 
-Set these in Vercel → Project → **Settings → Environment Variables** (Production and Preview), then redeploy. Never commit the values.
+The v4 page does **not** post to it: this design uses `mailto:` and `tel:` links instead. The endpoint stays live at `/api/contact` so nothing breaks and so a form can be wired back up later without redoing the backend.
+
+Environment variables (Vercel → Settings → Environment Variables, Production + Preview). Never commit the values.
 
 | Name | Required | Value |
 | --- | --- | --- |
-| `SMTP_USER` | yes | Brevo SMTP login (Brevo → SMTP & API → SMTP tab) |
-| `SMTP_PASS` | yes | A Brevo SMTP key |
+| `SMTP_USER` | yes | Brevo SMTP login (Brevo → SMTP & API → SMTP tab), e.g. `…@smtp-brevo.com` |
+| `SMTP_PASS` | yes | A Brevo SMTP key, starts with `xsmtpsib-` |
 | `SMTP_HOST` | no | Default `smtp-relay.brevo.com` |
-| `SMTP_PORT` | no | Default `465` (TLS) |
+| `SMTP_PORT` | no | Default `465` |
 | `MAIL_FROM` | no | Default `no-reply@flakelab.ca` |
 | `MAIL_TO` | no | Default `info@flakelab.ca` |
 
-Mail only lands reliably once `flakelab.ca` is authenticated in Brevo (Senders, Domains & Dedicated IPs → Domains). Add the DKIM and DMARC records Brevo shows at the DNS host. Keep a single SPF record, and merge any Brevo include into it rather than adding a second one.
-
-Built-in protection: same-origin check, hidden bot-trap field, minimum fill time, per-IP rate limit, input validation, and a confirmation email that never repeats the visitor's message.
-
-
-- [ ] Site loads at the Vercel URL; hero wordmark, doodle puff and ticker all render
-- [ ] Hovering / tapping the puff doodles shows the crumb burst (desktop + mobile)
-- [ ] All four store CTAs open `store.flakelab.ca`
-- [ ] Instagram links and the QR code both resolve to `@flakelab.ca` (scan the QR with a real phone)
-- [ ] Contact form: a test message arrives at `info@flakelab.ca` and the confirmation reaches the sender's inbox (not spam)
-- [ ] Mobile Safari + Chrome Android: no horizontal scroll, nav bar legible over cream
-- [ ] `flakelab.ca` and `www.flakelab.ca` both serve over HTTPS
-- [ ] `store.flakelab.ca` still works after the DNS change
-- [ ] Add `favicon.ico` and an `og-image.png` (1200×630) if the designer supplies them
-
----
-
-## Notes / open items for the client
-
-- The maker's-seal asset in the brand kit reads **EST 1975 · Anand, Gujarat**, which conflicts with the **Estd. 1974** used throughout this site. The seal is deliberately not used here. Pick one year and have the kit corrected.
-- The site has no analytics by design. If you want them, Vercel Analytics is the one-line, cookie-free option — ask the designer to add the snippet so the file stays authoritative.
-- Source of truth for future design edits is the design project (`Flake Lab Site v3.dc.html`), not this bundle. Edits made here will be overwritten the next time the design is re-exported.
+DNS at Spaceship already carries the Brevo verification code, DKIM (`brevo1`/`brevo2._domainkey`) and DMARC.
