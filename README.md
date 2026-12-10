@@ -28,9 +28,9 @@ Hero (flyer composition) → ticker → The Flake Lineup (menu p1) → Build You
 
 | What | Where |
 | --- | --- |
-| Order CTAs | `https://store.flakelab.ca` |
+| Order CTAs | `https://store.flakelab.ca`, opened in the **same tab** (deliberate: keeps ordering continuous) |
 | Phone | `tel:+14167061616` (416 706 1616, from the flyer) |
-| Email | `mailto:hello@flakelab.ca` — confirm the inbox exists |
+| Email | Contact form at `#contact-form` → `/api/contact` → `info@flakelab.ca`. Footer also links `mailto:info@flakelab.ca` |
 | Instagram + QR | `@flakelab.ca` — QR recoloured to the new palette, same encoded URL |
 | Ordering status pill | One line at the top of the `<script>`: `const STATUS = "Ordering open now";` |
 | Prices | Hard-coded from MENU FLAKE LAB.pdf — update in the six `.price` spans if the menu changes |
@@ -53,7 +53,9 @@ Same as before: GitHub → Vercel, Framework "Other", no build/output/install co
 
 `api/contact.js` and `api/_email/` stay in the repo and stay deployed. They are Node built-ins only, no packages, and Vercel picks the function up automatically.
 
-The v4 page does **not** post to it: this design uses `mailto:` and `tel:` links instead. The endpoint stays live at `/api/contact` so nothing breaks and so a form can be wired back up later without redoing the backend.
+The contact section carries a form (`#contact-form`) that posts to `/api/contact`. Enquiries reach `MAIL_TO` with Reply-To set to the visitor, and the visitor gets a confirmation from `MAIL_FROM`.
+
+The "Plan an order" and "Email us" buttons on the Events and Wholesale cards scroll to that form and preselect the matching topic, instead of opening a mail client. The topic is prefixed to the message body, so `api/contact.js` needs no change. `info@flakelab.ca` also appears as a plain `mailto:` in the footer as a fallback.
 
 Environment variables (Vercel → Settings → Environment Variables, Production + Preview). Never commit the values.
 

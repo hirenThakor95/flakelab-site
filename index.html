@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo/primary-cream.webp" as="image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Bakery","name":"Flake Lab","url":"https://flakelab.ca/","telephone":"+1-416-706-1616","email":"hello@flakelab.ca","foundingDate":"1974","areaServed":["Oshawa","Durham Region"],"sameAs":["https://www.instagram.com/flakelab.ca"],"hasMenu":"https://store.flakelab.ca","slogan":"Flake the ordinary."}
+{"@context":"https://schema.org","@type":"Bakery","name":"Flake Lab","url":"https://flakelab.ca/","telephone":"+1-416-706-1616","email":"info@flakelab.ca","foundingDate":"1974","areaServed":["Oshawa","Durham Region"],"sameAs":["https://www.instagram.com/flakelab.ca"],"hasMenu":"https://store.flakelab.ca","slogan":"Flake the ordinary."}
 </script>
 <style>
 @font-face{font-family:"Typesauce";src:url(assets/fonts/typesauce.woff2) format("woff2");font-display:swap}
@@ -307,6 +307,24 @@ a.oval:hover{background:var(--cobalt);color:var(--cream)}
 .qr{width:clamp(120px,11vw,150px);border-radius:16px;background:var(--cream);padding:6px;margin-top:auto;transition:transform .3s var(--ease)}
 .tcard.cob:hover .qr{transform:rotate(-4deg) scale(1.04)}
 .tcard .corner{position:absolute;right:-30px;bottom:-26px;width:190px;opacity:1;transform:rotate(-12deg);pointer-events:none}
+/* contact form — posts to /api/contact (same SMTP backend) */
+.cform{margin-top:clamp(16px,2vw,26px);background:var(--cream);color:var(--plum);border:1.5px solid rgba(47,0,15,.18);border-radius:28px;padding:clamp(26px,3vw,40px)}
+.cform h3{font-family:var(--head);font-weight:600;font-size:clamp(26px,2.5vw,34px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.cform .lede{margin:0 0 24px;line-height:1.6;max-width:54ch}
+.cform .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cform label{display:flex;flex-direction:column;gap:7px;font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.cform .wide{grid-column:1/-1}
+.cform input,.cform select,.cform textarea{font-family:var(--body);font-weight:500;font-size:16px;letter-spacing:0;text-transform:none;color:var(--plum);background:#fff;border:1.5px solid rgba(47,0,15,.25);border-radius:14px;padding:13px 16px;width:100%;box-sizing:border-box;transition:border-color .25s ease,box-shadow .25s ease}
+.cform textarea{min-height:104px;resize:vertical;line-height:1.5}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(52,64,146,.18)}
+.cform .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:22px}
+.cform button[type=submit]{border:0;cursor:pointer}
+.cform button[disabled]{opacity:.7;cursor:progress}
+.cform .fnote{margin:0;font-size:14px;line-height:1.5;flex:1 1 220px}
+.cform .fnote.err{color:var(--red)}
+.cform .fnote.ok{color:var(--cobalt);font-weight:600}
+.hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media (max-width:700px){.cform .fields{grid-template-columns:1fr}}
 @media (max-width:900px){.touch-grid{grid-template-columns:1fr}.tcard{min-height:0}}
 
 /* footer */
@@ -347,7 +365,7 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
       <a class="wide" href="#box">Puff box</a>
       <a class="wide" href="#story">Since 1974</a>
       <a class="wide" href="#contact">Events</a>
-      <a class="btn btn-lime" href="https://store.flakelab.ca" target="_blank" rel="noopener">Order</a>
+      <a class="btn btn-lime" href="https://store.flakelab.ca">Order</a>
     </nav>
   </div>
 </header>
@@ -405,14 +423,14 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
       <h2 class="hero-h" style="margin:0" data-reveal><span class="fr" style="font-size:clamp(28px,4vw,52px);line-height:1.04;letter-spacing:-.015em;display:block">Feeling a little <em class="fri" style="color:var(--lime)">flaky?</em></span></h2>
       <p data-reveal>We've got you. Freshly baked filled pastries for any family gathering, party &amp; event.</p>
       <div class="hero-cta" data-reveal>
-        <a class="btn btn-lime" href="https://store.flakelab.ca" target="_blank" rel="noopener">Order online
+        <a class="btn btn-lime" href="https://store.flakelab.ca">Order online
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#lineup">See the lineup</a>
       </div>
     </div>
     <div class="hero-foot">
       <div>Across Oshawa &amp; Durham Region</div>
-      <div><a href="https://store.flakelab.ca" target="_blank" rel="noopener">Order online: store.flakelab.ca</a></div>
+      <div><a href="https://store.flakelab.ca">Order online: store.flakelab.ca</a></div>
       <div><a href="tel:+14167061616">Contact: 416 706 1616</a></div>
     </div>
   </div>
@@ -488,7 +506,7 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
     <div class="lineup-foot">
       <span class="oval">Across Oshawa &amp; Durham Region</span>
       <span class="arrow" aria-hidden="true"></span>
-      <a class="oval" href="https://store.flakelab.ca" target="_blank" rel="noopener">Order online: store.flakelab.ca</a>
+      <a class="oval" href="https://store.flakelab.ca">Order online: store.flakelab.ca</a>
     </div>
   </div>
 </section>
@@ -528,7 +546,7 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
         <span class="tag">Best value</span>
       </div>
       <div class="box-aside" data-reveal>
-        <a class="order-tile" href="https://store.flakelab.ca" target="_blank" rel="noopener">
+        <a class="order-tile" href="https://store.flakelab.ca">
           <span>Ready? Build it on</span>
           <span class="ts">store.flakelab.ca</span>
           <span>Order online →</span>
@@ -629,13 +647,13 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
         <h3>Feeling a little flaky? We've got you.</h3>
         <p>Freshly baked filled pastries for family gatherings, parties and events across Oshawa &amp; Durham Region.</p>
         <a class="big" href="tel:+14167061616">416 706 1616</a>
-        <a class="btn btn-plum" href="mailto:hello@flakelab.ca?subject=Event%20order">Plan an order</a>
+        <a class="btn btn-plum" href="#contact-form" data-topic="Event order">Plan an order</a>
       </div>
       <div class="tcard lime" data-reveal>
         <span class="eyebrow">Wholesale <span class="dotrule" style="color:var(--plum)"></span></span>
         <h3>Put us on your counter.</h3>
         <p>Cafés, grocers and caterers: tell us volume, frequency and city, and we'll make room in the bake schedule.</p>
-        <a class="btn btn-red" href="mailto:hello@flakelab.ca?subject=Wholesale%20enquiry">Email us</a>
+        <a class="btn btn-red" href="#contact-form" data-topic="Wholesale">Email us</a>
         <img class="corner" src="assets/illus/aloo.webp" alt="" loading="lazy" width="1000" height="702">
       </div>
       <a class="tcard cob" data-reveal href="https://www.instagram.com/flakelab.ca?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" style="text-decoration:none">
@@ -644,6 +662,39 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
         <p>Fresh drops, bake-day mess and trays coming out of the oven. Scan it, follow it.</p>
         <img class="qr" src="assets/instagram-qr.svg" alt="QR code: follow @flakelab.ca on Instagram" loading="lazy" width="588" height="588">
       </a>
+    </div>
+
+    <div class="cform" id="contact-form" data-reveal>
+      <h3>Send us a note.</h3>
+      <p class="lede">Events, bigger orders or wholesale &mdash; tell us what you need and we'll come straight back to you.</p>
+      <form id="flForm">
+        <div class="fields">
+          <label for="f-name">Name
+            <input id="f-name" name="name" type="text" required maxlength="80" autocomplete="name">
+          </label>
+          <label for="f-email">Email
+            <input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email">
+          </label>
+          <label for="f-phone">Phone
+            <input id="f-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel">
+          </label>
+          <label for="f-topic">What's this about?
+            <select id="f-topic" name="topic">
+              <option>General enquiry</option>
+              <option>Event order</option>
+              <option>Wholesale</option>
+            </select>
+          </label>
+          <label class="wide" for="f-message">Message
+            <textarea id="f-message" name="message" required maxlength="1000" rows="3" placeholder="A line or two is plenty."></textarea>
+          </label>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="row">
+          <button class="btn btn-red" type="submit">Send it</button>
+          <p class="fnote" role="status" aria-live="polite">We reply from info@flakelab.ca.</p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -657,8 +708,8 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
         <p class="about">Products by Diwan Bakery · Anand, Gujarat · Estd. 1974. Freshly baked across Oshawa &amp; Durham Region.</p>
       </div>
       <div class="cols">
-        <div class="col"><span class="eyebrow">Order</span><a href="https://store.flakelab.ca" target="_blank" rel="noopener">store.flakelab.ca</a><a href="#lineup">The lineup</a><a href="#box">Build a puff box</a></div>
-        <div class="col"><span class="eyebrow">Say hi</span><a href="https://www.instagram.com/flakelab.ca?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@flakelab.ca</a><a href="mailto:hello@flakelab.ca">hello@flakelab.ca</a><a href="tel:+14167061616">416 706 1616</a></div>
+        <div class="col"><span class="eyebrow">Order</span><a href="https://store.flakelab.ca">store.flakelab.ca</a><a href="#lineup">The lineup</a><a href="#box">Build a puff box</a></div>
+        <div class="col"><span class="eyebrow">Say hi</span><a href="https://www.instagram.com/flakelab.ca?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@flakelab.ca</a><a href="mailto:info@flakelab.ca">info@flakelab.ca</a><a href="tel:+14167061616">416 706 1616</a></div>
         <div class="col"><span class="eyebrow">Find us</span><span>Oshawa &amp; Durham Region</span><span>Local delivery available</span></div>
       </div>
     </div>
@@ -752,6 +803,45 @@ footer{background:var(--red);color:var(--cream);padding:clamp(60px,9vh,100px) 0 
     addEventListener("scroll", () => {
       floats.forEach((f, i) => { const r = f.getBoundingClientRect(); const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; f.style.translate = `0 ${k * (i ? -18 : 18)}px`; f.style.rotate = `${k * (i ? 8 : -6)}deg`; });
     }, { passive: true });
+  }
+
+  /* contact form — posts to /api/contact, the SMTP backend carried over from v3 */
+  const form = document.getElementById("flForm");
+  if (form) {
+    const note = form.querySelector(".fnote");
+    const btn = form.querySelector("button[type=submit]");
+    const shownAt = Date.now();
+    const say = (msg, kind) => { note.textContent = msg; note.className = "fnote" + (kind ? " " + kind : ""); };
+    const FAIL = "Sorry, that didn't send. Please email info@flakelab.ca.";
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      const fd = new FormData(form), get = k => String(fd.get(k) || "").trim();
+      const topic = get("topic");
+      const payload = {
+        name: get("name"), email: get("email"), phone: get("phone"),
+        message: (topic && topic !== "General enquiry" ? topic + " \u2014 " : "") + get("message"),
+        company: get("company"), elapsed: Date.now() - shownAt
+      };
+      const digits = payload.phone.replace(/\D/g, "").length;
+      if (digits < 7 || digits > 15) { say("Please enter a phone number we can reach you on.", "err"); return; }
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = "Sending\u2026"; say("Sending\u2026");
+      try {
+        const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok === true) { form.reset(); say("Thanks \u2014 we've got it. Check your inbox for a confirmation.", "ok"); }
+        else say(j.error || FAIL, "err");
+      } catch (err) { say(FAIL, "err"); }
+      btn.disabled = false; btn.textContent = label;
+    });
+    /* the Events and Wholesale buttons open the form instead of a mail client */
+    document.querySelectorAll("[data-topic]").forEach(a => a.addEventListener("click", ev => {
+      ev.preventDefault();
+      form.querySelector("[name=topic]").value = a.dataset.topic;
+      document.getElementById("contact-form").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      setTimeout(() => form.querySelector("[name=name]").focus({ preventScroll: true }), reduce ? 0 : 520);
+    }));
   }
 
   /* sticker board — drag to rearrange (rotation stays within ±8° per the sticker rules) */
